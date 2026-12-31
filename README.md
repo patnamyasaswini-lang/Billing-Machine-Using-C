@@ -1,38 +1,37 @@
 # Billing Machine Using C Programming
 
-A console-based supermarket billing system developed in C. It allows users to browse a categorized product catalog, add or remove items, view their cart, and generate a final bill that includes a **10% demonstration tax**.
+A supermarket checkout program in C that calculates an itemized bill with **10% tax**. Both versions reproduce the sample receipt below.
 
-## Features
+| Program | How it works |
+|---|---|
+| [C-Store Solutions](src/c_store_solutions.c) | Choose from 123 catalog entries across 13 sections, enter quantities and print a receipt grouped by section. |
+| [Cart version](src/billing_machine.c) | Browse 13 example products by ID, view the cart, remove items and check out. This version stores money in integer hundredths. |
 
-- Categorized catalog covering vegetables, fruits, decor, cosmetics, general foods, household goods, instant foods, frozen foods, snacks, drinks, hygiene, dairy and meat.
-- Add products by ID and quantity; repeated additions accumulate in the same cart entry.
-- Remove items or view the current cart before checkout.
-- Automatic calculation of line totals, subtotal, tax and final bill.
-- Input validation for invalid choices, product IDs and quantities.
-- Integer-based money calculations with tax rounded to the nearest hundredth of a currency unit.
-- Simple, portable C11 implementation.
+[Project report and screenshots](docs/c-store-solutions.md) · [Section menu](images/section-menu.jpeg) · [Receipt](images/sample-receipt.jpeg) · [Test results](outputs/test-results.txt)
 
-## Working principle
+## Build and run
 
-1. Display the product catalog and menu.
-2. The customer selects a product and enters its quantity.
-3. Store quantities in a cart structure associated with the product catalog.
-4. Calculate each line amount as unit price × quantity.
-5. Add the line amounts to obtain the subtotal.
-6. Calculate 10% tax on the subtotal and add it to the final bill.
-7. Print the itemized receipt.
+Use a C11 compiler such as GCC. Build each program separately because each has its own main function.
 
-```text
-Product selection → Cart management → Subtotal calculation
-                                             ↓
-                                         10% tax
-                                             ↓
-                                     Final itemized bill
+```sh
+gcc -std=c11 -Wall -Wextra -Wpedantic src/c_store_solutions.c -o c_store_solutions
+./c_store_solutions
 ```
+
+For the cart version, run the following commands.
+
+```sh
+gcc -std=c11 -Wall -Wextra -Wpedantic src/billing_machine.c -o billing_machine
+./billing_machine
+```
+
+On Windows with MinGW, run the executables from PowerShell using `.\c_store_solutions.exe` or `.\billing_machine.exe`. With Make installed, `make` builds both programs.
 
 ## Sample bill
 
-The supplied screenshot contains these three items. The recreated C program was tested with the same quantities and prices.
+In **C-Store**, enter section 2, item 3, quantity 4. Answer **y** and enter section 7, item 8, quantity 2. Answer **y** again and enter section 13, item 6, quantity 7. Answer **n** to finish.
+
+In the **cart version**, use option 2 to add product IDs 2, 7 and 13 with quantities 4, 2 and 7 respectively. Option 3 shows the cart, option 4 removes items and option 5 prints the bill.
 
 | Item | Unit price | Quantity | Line total |
 |---|---:|---:|---:|
@@ -45,67 +44,8 @@ The supplied screenshot contains these three items. The recreated C program was 
 
 ![Original supplied billing output showing the sample items and total](images/original-billing-output.webp)
 
-The original sample screenshot is preserved. The rebuilt program reproduces the amounts, with an updated cart menu and itemized receipt format.
-
-## Build and run
-
-Requires a C11 compiler such as GCC or Clang. No external C libraries are required.
-
-```bash
-gcc -std=c11 -Wall -Wextra -Wpedantic src/billing_machine.c -o billing_machine
-./billing_machine
-```
-
-On Windows with GCC (MinGW):
-
-```powershell
-gcc -std=c11 -Wall -Wextra -Wpedantic src/billing_machine.c -o billing_machine.exe
-.\billing_machine.exe
-```
-
-Alternatively, with Make:
-
-```bash
-make
-./billing_machine
-```
-
-### Menu
-
-| Option | Action |
-|---:|---|
-| 1 | View product catalog |
-| 2 | Add item |
-| 3 | View cart |
-| 4 | Remove item |
-| 5 | Checkout |
-| 0 | Exit |
-
-To reproduce the sample, choose Add item (option 2), and enter product IDs 2, 7 and 13 with quantities 4, 2 and 7 respectively. Choose option 5 to print the final bill.
-
-The source defaults to a 10% demonstration tax. To change it for another simulation, compile with, for example, `-DTAX_PERCENT=5`. This is an educational tax model, not an implementation of any jurisdiction's actual tax rules.
-
 ## Verification
 
-Compiled successfully using GCC-compatible C11 flags with warnings treated as errors. Seven end-to-end checks passed:
+Run `make test` with Python 3 installed. The [C-Store tests](tests/test_store.py) check all 13 section boundaries, the sample receipt, repeated selections and invalid input. The [cart tests](tests/test_billing.py) cover seven cases including removal, empty checkout and rounding.
 
-| Test | Result |
-|---|---|
-| Original screenshot calculation | PASS |
-| Empty cart | PASS |
-| Repeated additions | PASS |
-| Remove quantity | PASS |
-| Invalid menu/quantity input | PASS |
-| Tax rounding to two decimal places | PASS |
-| Quantity limit and end-of-input handling | PASS |
-
-Run these tests with `make test` (Python 3 is only needed for the automated test runner, not the C program).
-
-- [Actual sample execution output](outputs/sample-session.txt)
-- [Actual test output](outputs/test-results.txt)
-- [C source code](src/billing_machine.c)
-- [End-to-end tests](tests/test_billing.py)
-
-## Implementation notes
-
-The C implementation was recreated from the supplied billing objective and receipt screenshot. The other attached text contained a periodic-table program and was unrelated, so it is excluded. The three screenshot products and prices were preserved; the remaining catalog entries are illustrative examples. The application stores the cart in memory and does not process real payments or maintain an inventory database.
+[Cart sample session](outputs/sample-session.txt) · [Test output for both programs](outputs/test-results.txt)

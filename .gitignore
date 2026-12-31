@@ -2,3 +2,5 @@
 /billing_machine.exe
 *.o
 __pycache__/
+/c_store_solutions
+/c_store_solutions.exe

@@ -7,3 +7,7 @@ PASS: invalid_input
 PASS: tax_rounding
 PASS: quantity_limit_and_eof
 7/7 end-to-end tests passed.
+python3 tests/test_store.py ./c_store_solutions
+PASS: C-Store sample receipt
+PASS: all 13 sections and their item limits
+PASS: repeated items, invalid input and quantity limits
