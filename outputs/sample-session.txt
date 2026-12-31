@@ -1,0 +1,93 @@
+SUPERMARKET BILLING MACHINE
+
+1. View product catalog
+2. Add item
+3. View cart
+4. Remove item
+5. Checkout
+0. Exit
+Enter choice: 
+Product catalog:
+ID   Category                   Product                    Unit price
+1    Vegetables                 1Kg Potato                      40.00
+2    Fruits                     1Kg Watermelon                 100.00
+3    Decor Items                Candle Set                      80.00
+4    Cosmetics                  Face Wash                      120.00
+5    General Foods              1Kg Rice                        60.00
+6    Household Goods            Cleaning Cloth                  45.00
+7    Instant Foods              75gm-InstantPasta               50.00
+8    Frozen foods & Icecreams   Ice Cream                       70.00
+9    Snacks                     Snack Pack                      25.55
+10   Drinks & Chocolates        Chocolate Bar                   35.00
+11   Cleanliness & Hygiene      Hand Soap                       45.00
+12   Dairy & Bread              Bread Loaf                      50.00
+13   Meat                       80gm-Dry Fish                  120.00
+Enter product ID (0 to cancel): Enter quantity: Added 4 x 1Kg Watermelon.
+
+1. View product catalog
+2. Add item
+3. View cart
+4. Remove item
+5. Checkout
+0. Exit
+Enter choice: 
+Product catalog:
+ID   Category                   Product                    Unit price
+1    Vegetables                 1Kg Potato                      40.00
+2    Fruits                     1Kg Watermelon                 100.00
+3    Decor Items                Candle Set                      80.00
+4    Cosmetics                  Face Wash                      120.00
+5    General Foods              1Kg Rice                        60.00
+6    Household Goods            Cleaning Cloth                  45.00
+7    Instant Foods              75gm-InstantPasta               50.00
+8    Frozen foods & Icecreams   Ice Cream                       70.00
+9    Snacks                     Snack Pack                      25.55
+10   Drinks & Chocolates        Chocolate Bar                   35.00
+11   Cleanliness & Hygiene      Hand Soap                       45.00
+12   Dairy & Bread              Bread Loaf                      50.00
+13   Meat                       80gm-Dry Fish                  120.00
+Enter product ID (0 to cancel): Enter quantity: Added 2 x 75gm-InstantPasta.
+
+1. View product catalog
+2. Add item
+3. View cart
+4. Remove item
+5. Checkout
+0. Exit
+Enter choice: 
+Product catalog:
+ID   Category                   Product                    Unit price
+1    Vegetables                 1Kg Potato                      40.00
+2    Fruits                     1Kg Watermelon                 100.00
+3    Decor Items                Candle Set                      80.00
+4    Cosmetics                  Face Wash                      120.00
+5    General Foods              1Kg Rice                        60.00
+6    Household Goods            Cleaning Cloth                  45.00
+7    Instant Foods              75gm-InstantPasta               50.00
+8    Frozen foods & Icecreams   Ice Cream                       70.00
+9    Snacks                     Snack Pack                      25.55
+10   Drinks & Chocolates        Chocolate Bar                   35.00
+11   Cleanliness & Hygiene      Hand Soap                       45.00
+12   Dairy & Bread              Bread Loaf                      50.00
+13   Meat                       80gm-Dry Fish                  120.00
+Enter product ID (0 to cancel): Enter quantity: Added 7 x 80gm-Dry Fish.
+
+1. View product catalog
+2. Add item
+3. View cart
+4. Remove item
+5. Checkout
+0. Exit
+Enter choice: 
+Final bill:
+----------------------------------------------------------------------------------
+Category                   Name                     Unit price Quantity     Amount
+----------------------------------------------------------------------------------
+Fruits                     1Kg Watermelon               100.00        4     400.00
+Instant Foods              75gm-InstantPasta             50.00        2     100.00
+Meat                       80gm-Dry Fish                120.00        7     840.00
+----------------------------------------------------------------------------------
+Subtotal: 1340.00
+Tax (10%): 134.00
+Total bill (including 10% tax): 1474.00
+Thank you for shopping!

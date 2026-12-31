@@ -1,0 +1,4 @@
+/billing_machine
+/billing_machine.exe
+*.o
+__pycache__/

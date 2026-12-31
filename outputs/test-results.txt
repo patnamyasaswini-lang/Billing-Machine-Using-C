@@ -1,0 +1,9 @@
+python3 tests/test_billing.py ./billing_machine
+PASS: screenshot_case
+PASS: empty
+PASS: accumulated_quantity
+PASS: removed_quantity
+PASS: invalid_input
+PASS: tax_rounding
+PASS: quantity_limit_and_eof
+7/7 end-to-end tests passed.
